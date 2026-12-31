@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adil Khan — FSc Student Portfolio</title>
+  <meta name="description" content="Personal portfolio website of Adil Khan, an ambitious FSc student passionate about science, technology, and building the future." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient background glows -->
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="logo" aria-label="Adil Khan Home">
+        <span class="logo-mark">AK</span>
+        <span class="logo-text">Adil Khan</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary navigation">
+        <a href="#about">About</a>
+        <a href="#academics">Academics</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Milestones</a>
+        <a href="#timer">Study Timer</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <!-- Pro Theme & Accent Controls -->
+        <button class="icon-btn" id="optionsToggle" aria-label="Open design options" title="Design Options">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark or light mode" title="Toggle Theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Floating Design Options Panel -->
+    <div class="options-panel" id="optionsPanel" aria-label="Design customization options">
+      <p class="options-title">Pro Design Options</p>
+      <div class="options-group">
+        <span class="options-label">Accent Color</span>
+        <div class="swatch-row">
+          <button class="swatch active" data-accent="indigo" style="--sw:#6366f1" aria-label="Indigo accent"></button>
+          <button class="swatch" data-accent="emerald" style="--sw:#10b981" aria-label="Emerald accent"></button>
+          <button class="swatch" data-accent="amber" style="--sw:#f59e0b" aria-label="Amber accent"></button>
+          <button class="swatch" data-accent="rose" style="--sw:#f43f5e" aria-label="Rose accent"></button>
+          <button class="swatch" data-accent="cyan" style="--sw:#06b6d4" aria-label="Cyan accent"></button>
+        </div>
+      </div>
+      <div class="options-group">
+        <span class="options-label">Mode</span>
+        <div class="mode-row">
+          <button class="mode-btn" data-set-theme="dark">Dark</button>
+          <button class="mode-btn" data-set-theme="light">Light</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <div class="badge">
+            <span class="pulse-dot"></span>
+            FSc Student · Future Builder
+          </div>
+          <h1>Hi, I'm <span class="gradient-text">Adil Khan</span></h1>
+          <p class="hero-subtitle">
+            Dedicated FSc student focused on mastering core sciences, sharp problem-solving, and modern technology. Turning curiosity and daily discipline into real-world impact.
+          </p>
+          <div class="hero-cta">
+            <a href="#academics" class="btn btn-primary">Explore Academics</a>
+            <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+          </div>
+        </div>
+
+        <aside class="hero-card reveal" aria-label="Student profile summary">
+          <div class="avatar-ring">
+            <div class="avatar-inner">AK</div>
+          </div>
+          <h2 class="card-name">Adil Khan</h2>
+          <p class="card-role">Intermediate (FSc) Student</p>
+          <div class="card-divider"></div>
+          <ul class="card-stats">
+            <li>
+              <span class="stat-value">FSc</span>
+              <span class="stat-label">Program</span>
+            </li>
+            <li>
+              <span class="stat-value">6+</span>
+              <span class="stat-label">Core Subjects</span>
+            </li>
+            <li>
+              <span class="stat-value">100%</span>
+              <span class="stat-label">Committed</span>
+            </li>
+          </ul>
+          <a href="#timer" class="btn btn-ghost btn-full">Launch Study Timer →</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="about">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">About Me</span>
+          <h2>Driven by curiosity, discipline, and growth</h2>
+          <p>Every big achievement starts with strong fundamentals. Here is a quick snapshot of who I am and what I am working toward.</p>
+        </div>
+
+        <div class="about-grid">
+          <div class="glass-card reveal">
+            <h3>My Story</h3>
+            <p>
+              I am <strong>Adil Khan</strong>, currently pursuing my <strong>FSc</strong> with a strong passion for science, analytical thinking, and digital tools. I believe consistent daily effort, smart study habits, and staying curious about how things work are the keys to excellence.
+            </p>
+            <p>
+              Outside of textbooks, I enjoy exploring modern web design, organizing my learning workflow, and preparing myself for top university programs and future tech opportunities.
+            </p>
+          </div>
+
+          <div class="facts-grid reveal">
+            <div class="fact-card">
+              <span class="fact-label">Full Name</span>
+              <span class="fact-value">Adil Khan</span>
+            </div>
+            <div class="fact-card">
+              <span class="fact-label">Education</span>
+              <span class="fact-value">FSc (Intermediate)</span>
+            </div>
+            <div class="fact-card">
+              <span class="fact-label">Focus Area</span>
+              <span class="fact-value">Science &amp; Tech</span>
+            </div>
+            <div class="fact-card">
+              <span class="fact-label">Mindset</span>
+              <span class="fact-value">Always Learning</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Academics -->
+    <section class="section section-alt" id="academics">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Academic Focus</span>
+          <h2>FSc Stream &amp; Core Subjects</h2>
+          <p>Switch between streams below to view the core subject roadmap and focus areas.</p>
+        </div>
+
+        <div class="stream-tabs reveal" role="tablist" aria-label="FSc Streams">
+          <button class="tab-btn active" role="tab" aria-selected="true" data-stream="pre-eng">Pre-Engineering</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-stream="pre-med">Pre-Medical</button>
+          <button class="tab-btn" role="tab" aria-selected="false" data-stream="ics">ICS (Computer Science)</button>
+        </div>
+
+        <div class="subjects-grid" id="subjectsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section class="section" id="skills">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Strengths</span>
+          <h2>Skills &amp; Habits</h2>
+          <p>Academic success goes hand in hand with practical, modern skills.</p>
+        </div>
+
+        <div class="bento-grid">
+          <div class="bento-card bento-wide reveal">
+            <div class="bento-icon">⚡</div>
+            <h3>Problem Solving &amp; Analytical Thinking</h3>
+            <p>Breaking complex equations, concepts, and real-world problems into clear, step-by-step solutions with patience and precision.</p>
+          </div>
+          <div class="bento-card reveal">
+            <div class="bento-icon">💻</div>
+            <h3>Digital Literacy</h3>
+            <p>Comfortable with modern web tools, research workflows, presentations, and structured note-taking.</p>
+          </div>
+          <div class="bento-card reveal">
+            <div class="bento-icon">⏱️</div>
+            <h3>Time Management</h3>
+            <p>Balancing classes, revision cycles, and personal skill building through focused study blocks.</p>
+          </div>
+          <div class="bento-card reveal">
+            <div class="bento-icon">🗣️</div>
+            <h3>Clear Communication</h3>
+            <p>Explaining ideas simply in written notes, group discussions, and classroom presentations.</p>
+          </div>
+          <div class="bento-card bento-wide reveal">
+            <div class="bento-icon">🤝</div>
+            <h3>Teamwork &amp; Leadership</h3>
+            <p>Supporting classmates, sharing structured study resources, and staying calm and organized under exam pressure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones / Projects -->
+    <section class="section section-alt" id="projects">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Portfolio</span>
+          <h2>Projects &amp; Milestones</h2>
+          <p>Filter through academic milestones, personal builds, and upcoming goals.</p>
+        </div>
+
+        <div class="filter-row reveal" role="group" aria-label="Filter milestones">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="academic">Academic</button>
+          <button class="filter-btn" data-filter="personal">Personal</button>
+          <button class="filter-btn" data-filter="goal">Future Goals</button>
+        </div>
+
+        <div class="projects-grid" id="projectsGrid">
+          <article class="project-card reveal" data-category="personal">
+            <span class="tag">Personal</span>
+            <h3>Personal Portfolio Website</h3>
+            <p>A modern, responsive portfolio featuring live theme switching, accent color options, and an integrated study timer.</p>
+            <div class="project-meta">HTML · CSS · JavaScript</div>
+          </article>
+
+          <article class="project-card reveal" data-category="academic">
+            <span class="tag">Academic</span>
+            <h3>Structured FSc Revision Notes</h3>
+            <p>Organized formula sheets, concept summaries, and chapter-by-chapter checklists designed for fast exam review.</p>
+            <div class="project-meta">Study Systems · Summaries</div>
+          </article>
+
+          <article class="project-card reveal" data-category="goal">
+            <span class="tag">Future Goal</span>
+            <h3>Board Exam Excellence</h3>
+            <p>Staying consistent with past papers, mock tests, and daily practice to achieve top marks in FSc.</p>
+            <div class="project-meta">Target · High Distinction</div>
+          </article>
+
+          <article class="project-card reveal" data-category="personal">
+            <span class="tag">Personal</span>
+            <h3>Web Design Exploration</h3>
+            <p>Learning clean UI layout principles, typography, accessibility, and responsive design for modern websites.</p>
+            <div class="project-meta">UI/UX · Responsive Design</div>
+          </article>
+
+          <article class="project-card reveal" data-category="academic">
+            <span class="tag">Academic</span>
+            <h3>Lab Practicals &amp; Experiments</h3>
+            <p>Recording accurate observations, calculations, and diagrams for FSc science practicals.</p>
+            <div class="project-meta">Practicals · Analysis</div>
+          </article>
+
+          <article class="project-card reveal" data-category="goal">
+            <span class="tag">Future Goal</span>
+            <h3>University Preparation</h3>
+            <p>Building strong analytical foundations and digital skills to succeed in higher education and beyond.</p>
+            <div class="project-meta">Next Chapter · Growth</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pro Feature: Study Timer -->
+    <section class="section" id="timer">
+      <div class="container">
+        <div class="timer-wrapper glass-card reveal">
+          <div class="timer-copy">
+            <span class="eyebrow">Pro Study Tool</span>
+            <h2>Built-in Focus Timer</h2>
+            <p>Use this clean Pomodoro timer right on the site for distraction-free FSc revision sessions.</p>
+            <div class="timer-presets">
+              <button class="preset-btn active" data-minutes="25">25m Focus</button>
+              <button class="preset-btn" data-minutes="45">45m Deep Study</button>
+              <button class="preset-btn" data-minutes="5">5m Break</button>
+            </div>
+          </div>
+          <div class="timer-display-box">
+            <div class="timer-clock" id="timerDisplay">25:00</div>
+            <div class="timer-controls">
+              <button class="btn btn-primary" id="timerStart">Start</button>
+              <button class="btn btn-secondary" id="timerReset">Reset</button>
+            </div>
+            <p class="timer-status" id="timerStatus">Ready to focus</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section section-alt" id="contact">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's Connect</h2>
+          <p>Have a question, study idea, or collaboration in mind? Send a message below.</p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-info reveal">
+            <div class="info-card">
+              <span class="fact-label">Student</span>
+              <span class="fact-value">Adil Khan (FSc)</span>
+            </div>
+            <div class="info-card">
+              <span class="fact-label">Availability</span>
+              <span class="fact-value">Open to Study Groups &amp; Projects</span>
+            </div>
+            <div class="info-card">
+              <span class="fact-label">Response Time</span>
+              <span class="fact-value">Usually within 24 hours</span>
+            </div>
+          </div>
+
+          <form class="glass-card contact-form reveal" id="contactForm" novalidate>
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" name="name" placeholder="Enter your name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© <span id="year"></span> <strong>Adil Khan</strong> · FSc Student Portfolio</p>
+      <a href="#top" class="back-top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
