@@ -233,10 +233,20 @@ contactForm.addEventListener('submit', async (e) => {
   formFeedback.textContent = '';
 
   try {
-    const formData = new FormData(contactForm);
     const response = await fetch('https://api.web3forms.com/submit', {
       method: 'POST',
-      body: formData,
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        access_key: '5a896b52-5fdd-4e20-a469-7ffe80cf6303',
+        subject: `New message from ${name} — Adil Khan Portfolio`,
+        name,
+        email,
+        message,
+        botcheck: contactForm.botcheck?.checked || false,
+      }),
     });
     const result = await response.json();
 
