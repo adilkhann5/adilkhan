@@ -205,12 +205,13 @@ document.querySelectorAll('.preset-btn').forEach((btn) => {
 });
 
 /* ==============================
-   Contact Form (Client-side)
+   Contact Form (Web3Forms)
    ============================== */
 const contactForm = document.getElementById('contactForm');
 const formFeedback = document.getElementById('formFeedback');
+const submitBtn = document.getElementById('submitBtn');
 
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
   const name = contactForm.name.value.trim();
   const email = contactForm.email.value.trim();
@@ -227,9 +228,33 @@ contactForm.addEventListener('submit', (e) => {
     return;
   }
 
-  formFeedback.textContent = `Thanks, ${name}! Your message has been received (demo mode).`;
-  formFeedback.className = 'form-feedback ok';
-  contactForm.reset();
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Sending...';
+  formFeedback.textContent = '';
+
+  try {
+    const formData = new FormData(contactForm);
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData,
+    });
+    const result = await response.json();
+
+    if (response.ok && result.success) {
+      formFeedback.textContent = `Thanks, ${name}! Your message has been sent successfully.`;
+      formFeedback.className = 'form-feedback ok';
+      contactForm.reset();
+    } else {
+      formFeedback.textContent = result.message || 'Could not send message. Please try again.';
+      formFeedback.className = 'form-feedback err';
+    }
+  } catch (err) {
+    formFeedback.textContent = 'Network error. Please check your connection and try again.';
+    formFeedback.className = 'form-feedback err';
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Send Message';
+  }
 });
 
 /* ==============================

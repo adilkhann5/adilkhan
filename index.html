@@ -330,7 +330,9 @@
             </div>
           </div>
 
-          <form class="glass-card contact-form reveal" id="contactForm" novalidate>
+          <form class="glass-card contact-form reveal" id="contactForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+            <input type="hidden" name="access_key" value="5a896b52-5fdd-4e20-a469-7ffe80cf6303" />
+            <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off" />
             <div class="form-group">
               <label for="name">Your Name</label>
               <input type="text" id="name" name="name" placeholder="Enter your name" required />
@@ -343,7 +345,7 @@
               <label for="message">Message</label>
               <textarea id="message" name="message" rows="4" placeholder="Write your message here..." required></textarea>
             </div>
-            <button type="submit" class="btn btn-primary btn-full">Send Message</button>
+            <button type="submit" class="btn btn-primary btn-full" id="submitBtn">Send Message</button>
             <p class="form-feedback" id="formFeedback" role="status" aria-live="polite"></p>
           </form>
         </div>
